@@ -25,7 +25,7 @@ function _fzf_search_git_log --description "Search the output of git log and pre
         if test $status -eq 0
             set -f commit_hashes
             for line in $selected_log_lines
-                set -f abbreviated_commit_hash (string split --field 1 " " $line)
+                set -f abbreviated_commit_hash (string split --fields 1 " " $line)
                 set -f full_commit_hash (git rev-parse $abbreviated_commit_hash)
                 set --append commit_hashes $full_commit_hash
             end
