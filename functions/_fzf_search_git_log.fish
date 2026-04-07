@@ -13,7 +13,7 @@ function _fzf_search_git_log --description "Search the output of git log and pre
         end
 
         set -f selected_log_lines (
-            git log --no-show-signature --color=always --format=format:$fzf_git_log_format --date=short | \
+            git log --no-show-signature --color=always --format=format:$fzf_git_log_format --date=short |
             _fzf_wrapper --ansi \
                 --multi \
                 --scheme=history \
