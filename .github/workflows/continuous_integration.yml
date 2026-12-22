@@ -63,6 +63,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actionsx/prettier@v3
-        with:
-          args: --check .
+      - run: npx --yes prettier@3.10.2 --check .
