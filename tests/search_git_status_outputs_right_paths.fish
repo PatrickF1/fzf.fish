@@ -1,3 +1,5 @@
+source (status dirname)/_resources/mock.fish
+
 set files "filename_with_*.txt" "filename with space.csv" tests/_resources/nestedfilename
 touch $files
 mock commandline \* ""

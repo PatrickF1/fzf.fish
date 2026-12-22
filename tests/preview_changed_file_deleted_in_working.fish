@@ -1,3 +1,5 @@
+source (status dirname)/_resources/mock.fish
+
 mock git diff "echo \$argv"
 set output (_fzf_preview_changed_file " D out.log")
 

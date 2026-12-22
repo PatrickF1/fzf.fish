@@ -1,3 +1,5 @@
+source (status dirname)/_resources/mock.fish
+
 set --export --append FZF_DEFAULT_OPTS "--filter=''" # automatically select all input lines sent to fzf
 set temp_dir temp_test_99
 

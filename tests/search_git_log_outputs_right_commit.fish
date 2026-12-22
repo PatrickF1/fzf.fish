@@ -1,3 +1,5 @@
+source (status dirname)/_resources/mock.fish
+
 # This test has two versions:  one for CI and one for local
 mock commandline "--current-token --replace" "echo \$argv"
 mock commandline \* ""

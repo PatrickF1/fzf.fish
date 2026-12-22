@@ -1,3 +1,5 @@
+source (status dirname)/_resources/mock.fish
+
 # test pid extraction from fzf multi-line output
 mock commandline \* ""
 mock commandline "--current-token --replace --" "echo \$argv"

@@ -1,3 +1,5 @@
+source (status dirname)/_resources/mock.fish
+
 mock commandline \* "" # mock all other commandline executions to do nothing
 mock commandline --current-token "echo \\\$variable" # simulate current token starting with $
 mock commandline "--current-token --replace" "echo \$argv" # instead of updating commandline with the result, just output it

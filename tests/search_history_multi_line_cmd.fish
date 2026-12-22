@@ -1,7 +1,10 @@
+source (status dirname)/_resources/mock.fish
+
 # force history to read from a file with pre-populated history
 # https://fishshell.com/docs/current/cmds/history.html#customizing-the-name-of-the-history-file
 set fish_history test
-set history_file_path ~/.local/share/fish/test_history
+set history_file_path $XDG_DATA_HOME/fish/test_history
+mkdir -p (path dirname $history_file_path)
 printf "%s" "- cmd: z fzf
   when: 1612201432
 - cmd: git log

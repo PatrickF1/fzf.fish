@@ -1,3 +1,5 @@
+source (status dirname)/_resources/mock.fish
+
 set target "file 1.txt"
 
 set --global fzf_directory_opts --select-1

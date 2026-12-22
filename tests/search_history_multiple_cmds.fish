@@ -1,5 +1,8 @@
+source (status dirname)/_resources/mock.fish
+
 set fish_history test
-set history_file_path ~/.local/share/fish/test_history
+set history_file_path $XDG_DATA_HOME/fish/test_history
+mkdir -p (path dirname $history_file_path)
 printf "%s" "- cmd: z fzf
   when: 1612201432
 - cmd: git log

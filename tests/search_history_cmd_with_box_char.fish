@@ -1,5 +1,8 @@
+source (status dirname)/_resources/mock.fish
+
 set fish_history test
-set history_file_path ~/.local/share/fish/test_history
+set history_file_path $XDG_DATA_HOME/fish/test_history
+mkdir -p (path dirname $history_file_path)
 printf "%s" "- cmd: echo 'lots of │ chars
   when: 1612201487" >$history_file_path
 

@@ -1,3 +1,5 @@
+source (status dirname)/_resources/mock.fish
+
 mock commandline --current-token "echo tests/_resources/multi word dir/"
 mock commandline "--current-token --replace --" "echo \$argv"
 mock commandline \* ""

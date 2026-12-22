@@ -1,3 +1,5 @@
+source (status dirname)/_resources/mock.fish
+
 set --export searched_hidden false
 function fzf
     while read line
