@@ -24,7 +24,7 @@ jobs:
           plugins: jorgebucaran/fishtape ilancosman/clownfish $GITHUB_WORKSPACE
 
       - name: Set up Homebrew
-        uses: Homebrew/actions/setup-homebrew@master
+        uses: Homebrew/actions/setup-homebrew@main
         # Homebrew is only missing from ubuntu images per https://github.com/actions/runner-images/issues/6283
         if: matrix.os == 'ubuntu-latest'
 
