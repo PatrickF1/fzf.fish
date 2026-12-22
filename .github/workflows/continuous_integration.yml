@@ -17,7 +17,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
-      - uses: fish-actions/install-fish@v1.1.0
+      - uses: fish-actions/install-fish@v1
 
       - uses: fish-actions/fisher@v1
         with:
