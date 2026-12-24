@@ -7,7 +7,9 @@ function _fzf_preview_changed_file --argument-names path_status --description "S
     # remove quotes because they'll be interpreted literally by git diff
     # no need to requote when referencing $path because fish does not perform word splitting
     # https://fishshell.com/docs/current/fish_for_bash_users.html
-    set -f path (string unescape (string sub --start 4 $path_status))
+    set -f paths (string unescape -- (_fzf_extract_git_status_paths $path_status))
+    # for renames and copies, $paths is the original path followed by the new one
+    set -f path $paths[-1]
     # first letter of short format shows index, second letter shows working tree
     # https://git-scm.com/docs/git-status/2.35.0#_short_format
     set -f index_status (string sub --length 1 $path_status)
@@ -28,14 +30,9 @@ function _fzf_preview_changed_file --argument-names path_status --description "S
         if test $index_status != ' '
             _fzf_report_diff_type Staged
 
-            # renames are only detected in the index, never working tree, so only need to test for it here
-            # https://stackoverflow.com/questions/73954214
             if test $index_status = R
-                # diff the post-rename path with the original path, otherwise the diff will show the entire file as being added
-                set -f orig_and_new_path (string split --max 1 -- ' -> ' $path)
-                git diff --staged $diff_opts -- $orig_and_new_path[1] $orig_and_new_path[2]
-                # path currently has the form of "original -> current", so we need to correct it before it's used below
-                set path $orig_and_new_path[2]
+                # diff both paths, otherwise the diff will show the entire file as being added
+                git diff --staged $diff_opts -- $paths
             else
                 git diff --staged $diff_opts -- $path
             end
@@ -43,7 +40,13 @@ function _fzf_preview_changed_file --argument-names path_status --description "S
 
         if test $working_tree_status != ' '
             _fzf_report_diff_type Unstaged
-            git diff $diff_opts -- $path
+
+            # git detects renames in the working tree if the new path was added with --intent-to-add
+            if test $working_tree_status = R
+                git diff $diff_opts -- $paths
+            else
+                git diff $diff_opts -- $path
+            end
         end
     end
 end

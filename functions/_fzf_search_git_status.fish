@@ -7,7 +7,7 @@ function _fzf_search_git_status --description "Search the output of git status. 
             set preview_cmd "$preview_cmd | $fzf_diff_highlighter"
         end
 
-        set -f selected_paths (
+        set -f selected_lines (
             # color.status=always: use colors even though output is sent to a pipe
             # core.quotePath=false: fish does not decode the octal escapes git otherwise uses for non-ASCII paths
             # status.branch=false: every line must be a changed file, not the branch name
@@ -30,14 +30,9 @@ function _fzf_search_git_status --description "Search the output of git status. 
             # the few edges cases of weird file names that should be extremely rare (e.g. "this;needs;escaping")
             set -f cleaned_paths
 
-            for path in $selected_paths
-                if test (string sub --length 1 $path) = R
-                    # path has been renamed and looks like "R LICENSE -> LICENSE.md"
-                    # extract the path to use from after the arrow
-                    set --append cleaned_paths (string split -- "-> " $path)[-1]
-                else
-                    set --append cleaned_paths (string sub --start=4 $path)
-                end
+            for line in $selected_lines
+                # for renames and copies, use the new path
+                set --append cleaned_paths (_fzf_extract_git_status_paths $line)[-1]
             end
 
             commandline --current-token --replace -- (string join ' ' $cleaned_paths)
