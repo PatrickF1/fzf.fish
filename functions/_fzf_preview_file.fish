@@ -11,15 +11,15 @@ function _fzf_preview_file --argument-names file_path --description "Print a pre
         _fzf_preview_file "$target_path"
     else if test -f "$file_path" # regular file
         if set --query fzf_preview_file_cmd
-            # need to escape quotes to make sure eval receives file_path as a single arg
-            eval "$fzf_preview_file_cmd '$file_path'"
+            # escape file_path so that eval treats it as a single arg and doesn't execute any of it
+            eval "$fzf_preview_file_cmd $(string escape -- $file_path)"
         else
             bat --style=numbers --color=always "$file_path"
         end
     else if test -d "$file_path" # directory
         if set --query fzf_preview_dir_cmd
             # see above
-            eval "$fzf_preview_dir_cmd '$file_path'"
+            eval "$fzf_preview_dir_cmd $(string escape -- $file_path)"
         else
             # -A list hidden files as well, except for . and ..
             # -F helps classify files by appending symbols after the file name
