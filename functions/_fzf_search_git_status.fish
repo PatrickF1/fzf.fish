@@ -26,16 +26,14 @@ function _fzf_search_git_status --description "Search the output of git status. 
                 $fzf_git_status_opts
         )
         if test $status -eq 0
-            # git status --short automatically escapes the paths of most files for us so not going to bother trying to handle
-            # the few edges cases of weird file names that should be extremely rare (e.g. "this;needs;escaping")
-            set -f cleaned_paths
+            set -f selected_paths
 
             for line in $selected_lines
                 # for renames and copies, use the new path
-                set --append cleaned_paths (_fzf_extract_git_status_paths $line)[-1]
+                set --append selected_paths (_fzf_extract_git_status_paths $line)[-1]
             end
 
-            commandline --current-token --replace -- (string join ' ' $cleaned_paths)
+            commandline --current-token --replace -- (string escape -- $selected_paths | string join ' ')
         end
     end
 

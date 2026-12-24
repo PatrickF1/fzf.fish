@@ -4,10 +4,9 @@
 #  D README.md
 # R  LICENSE -> "New License"
 function _fzf_preview_changed_file --argument-names path_status --description "Show the git diff of the given file."
-    # remove quotes because they'll be interpreted literally by git diff
-    # no need to requote when referencing $path because fish does not perform word splitting
+    # no need to quote when referencing $path because fish does not perform word splitting
     # https://fishshell.com/docs/current/fish_for_bash_users.html
-    set -f paths (string unescape -- (_fzf_extract_git_status_paths $path_status))
+    set -f paths (_fzf_extract_git_status_paths $path_status)
     # for renames and copies, $paths is the original path followed by the new one
     set -f path $paths[-1]
     # first letter of short format shows index, second letter shows working tree
