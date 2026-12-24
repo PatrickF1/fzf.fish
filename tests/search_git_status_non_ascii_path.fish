@@ -5,7 +5,7 @@ echo a-very-unique-line >$file
 git add --intent-to-add $file
 mock commandline \* ""
 mock commandline "--current-token --replace --" "echo \$argv"
-set --export --append FZF_DEFAULT_OPTS "--filter='non_ascii'"
+set --export --append FZF_DEFAULT_OPTS "--filter=café"
 
 set actual (_fzf_search_git_status)
 @test "outputs non-ASCII paths verbatim" "$actual" = $file
