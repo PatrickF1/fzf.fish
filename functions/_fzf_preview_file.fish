@@ -1,5 +1,10 @@
 # helper function for _fzf_search_directory and _fzf_search_git_status
 function _fzf_preview_file --argument-names file_path --description "Print a preview for the given file based on its file type."
+    # prevent preview commands from mistaking the path for an option
+    if string match --quiet -- '-*' $file_path
+        set file_path ./$file_path
+    end
+
     if test -L "$file_path" # symlink
         # notify user and recurse on the target of the symlink, which can be any of these file types
         set -l target_path (realpath "$file_path")
