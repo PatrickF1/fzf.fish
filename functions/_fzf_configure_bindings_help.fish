@@ -38,7 +38,7 @@ EXAMPLES
     An agglomeration of different options
         \$ fzf_configure_bindings --git_status=ctrl-g --history=ctrl-h --variables= --processes=
 
-SEE Also
+SEE ALSO
     To learn more about fish key bindings, see bind(1) and fish_key_reader(1).
 "
 end
