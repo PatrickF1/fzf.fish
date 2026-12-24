@@ -8,9 +8,15 @@ function _fzf_search_git_status --description "Search the output of git status. 
         end
 
         set -f selected_paths (
-            # Pass configuration color.status=always to force status to use colors even though output is sent to a pipe
-            # Pass core.quotePath=false because fish does not decode the octal escapes git otherwise uses for non-ASCII paths
-            git -c color.status=always -c core.quotePath=false status --short |
+            # color.status=always: use colors even though output is sent to a pipe
+            # core.quotePath=false: fish does not decode the octal escapes git otherwise uses for non-ASCII paths
+            # status.branch=false: every line must be a changed file, not the branch name
+            # status.relativePaths=true: paths must resolve from the current directory
+            git -c color.status=always \
+                -c core.quotePath=false \
+                -c status.branch=false \
+                -c status.relativePaths=true \
+                status --short |
             _fzf_wrapper --ansi \
                 --multi \
                 --prompt="Git Status> " \
