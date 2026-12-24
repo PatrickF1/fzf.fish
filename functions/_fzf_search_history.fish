@@ -15,7 +15,7 @@ function _fzf_search_history --description "Search command history. Replace the 
     # necessary to make regex non-greedy so it won't match into commands containing the char.
     set -f time_prefix_regex '^.*? │ '
     # Delinate commands throughout pipeline using null rather than newlines because commands can be multi-line
-    set -f commands_selected (
+    set -f entries_selected (
         builtin history --null --show-time="$fzf_history_time_format │ " |
         _fzf_wrapper --read0 \
             --print0 \
@@ -26,13 +26,13 @@ function _fzf_search_history --description "Search command history. Replace the 
             --preview="string replace --regex '$time_prefix_regex' '' -- {} | fish_indent --ansi" \
             --preview-window="bottom:3:wrap" \
             $fzf_history_opts |
-        string split0 |
-        # remove timestamps from commands selected
-        string replace --regex $time_prefix_regex ''
+        string split0
     )
 
     if test $status -eq 0
-        commandline --replace -- $commands_selected
+        # Remove timestamps from the entries selected. Pass entries as arguments because string would treat
+        # each line of a multi-line command as a separate entry if they were piped in.
+        commandline --replace -- (string replace --regex $time_prefix_regex '' -- $entries_selected)
     end
 
     commandline --function repaint
