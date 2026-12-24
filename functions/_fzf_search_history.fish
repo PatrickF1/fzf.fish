@@ -25,7 +25,6 @@ function _fzf_search_history --description "Search command history. Replace the 
             --query=(commandline) \
             --preview="string replace --regex '$time_prefix_regex' '' -- {} | fish_indent --ansi" \
             --preview-window="bottom:3:wrap" \
-            --delimiter=│ \
             $fzf_history_opts |
         string split0
     )
