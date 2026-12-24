@@ -1,2 +1,6 @@
-_fzf_configure_bindings_help -h >/dev/null && _fzf_configure_bindings_help --help >/dev/null
-@test "fzf_configure_bindings help option works" $status -eq 0
+set expected (_fzf_configure_bindings_help | string collect)
+
+for option in -h --help
+    set actual (fzf_configure_bindings $option | string collect)
+    @test "fzf_configure_bindings $option prints help" "$actual" = "$expected"
+end
