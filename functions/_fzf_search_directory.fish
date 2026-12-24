@@ -15,7 +15,7 @@ function _fzf_search_directory --description "Search the current directory. Repl
     if string match --quiet -- "*/" "$token" && test -d "$token"
         set --append fd_cmd --base-directory=$token
         # use the directory name as fzf's prompt to indicate the search is limited to that directory
-        set --prepend fzf_arguments --prompt="Directory $token> " --preview="_fzf_preview_file $token{}"
+        set --prepend fzf_arguments --prompt="Directory $token> " --preview="_fzf_preview_file $(string escape -- $token){}"
         set -f file_paths_selected $token($fd_cmd 2>/dev/null | _fzf_wrapper $fzf_arguments)
     else
         set --prepend fzf_arguments --prompt="Directory> " --query="$token" --preview='_fzf_preview_file {}'
