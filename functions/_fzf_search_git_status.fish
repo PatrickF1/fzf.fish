@@ -9,7 +9,8 @@ function _fzf_search_git_status --description "Search the output of git status. 
 
         set -f selected_paths (
             # Pass configuration color.status=always to force status to use colors even though output is sent to a pipe
-            git -c color.status=always status --short |
+            # Pass core.quotePath=false because fish does not decode the octal escapes git otherwise uses for non-ASCII paths
+            git -c color.status=always -c core.quotePath=false status --short |
             _fzf_wrapper --ansi \
                 --multi \
                 --prompt="Git Status> " \
