@@ -28,8 +28,8 @@ jobs:
         # Homebrew is only missing from ubuntu images per https://github.com/actions/runner-images/issues/6283
         if: matrix.os == 'ubuntu-latest'
 
-      - name: Install fzf and fd
-        run: brew install fzf fd
+      - name: Install fzf, fd, and bat
+        run: brew install fzf fd bat
 
       - name: Run full test suite
         run: fishtape tests/*.fish
