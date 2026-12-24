@@ -20,8 +20,9 @@ function _fzf_search_processes --description "Search all running processes. Repl
     )
 
     if test $status -eq 0
+        set -f pids_selected
         for process in $processes_selected
-            set -f --append pids_selected (string split --no-empty --field=1 -- " " $process)
+            set --append pids_selected (string split --no-empty --field=1 -- " " $process)
         end
 
         # string join to replace the newlines outputted by string split with spaces
