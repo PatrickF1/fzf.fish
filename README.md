@@ -187,7 +187,7 @@ set fzf_diff_highlighter diff-so-fancy
 
 ### Change Search History's date time format
 
-[Search History][] shows the date time each command was executed. To change how its formatted, set your [strftime format string](https://devhints.io/strftime) in `fzf_history_time_format`. For example, this shows the date time as DD-MM-YY:
+[Search History][] shows the date time each command was executed. To change how it's formatted, set your [strftime format string](https://devhints.io/strftime) in `fzf_history_time_format`. For example, this shows the date time as DD-MM-YY:
 
 ```fish
 set fzf_history_time_format %d-%m-%y
