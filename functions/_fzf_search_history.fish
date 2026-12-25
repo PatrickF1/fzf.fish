@@ -25,7 +25,7 @@ function _fzf_search_history --description "Search command history. Replace the 
             --query=(commandline) \
             --preview="string replace --regex '$time_prefix_regex' '' -- {} | fish_indent --ansi" \
             --preview-window="bottom:3:wrap" \
-            --header="Ctrl+R to toggle raw mode (show non-matches)" \
+            --header="Ctrl+R to toggle raw mode (dim non-matches)" \
             --bind="ctrl-r:toggle-raw+transform-prompt(_fzf_raw_mode_prompt)" \
             $fzf_history_opts |
         string split0
