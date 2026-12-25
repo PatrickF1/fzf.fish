@@ -1,6 +1,6 @@
 function _fzf_search_git_log --description "Search the output of git log and preview commits. Replace the current token with the selected commit hash."
     if not git rev-parse --git-dir >/dev/null 2>&1
-        echo '_fzf_search_git_log: Not in a git repository.' >&2
+        __fish_echo echo '_fzf_search_git_log: Not in a git repository.'
     else
         if not set --query fzf_git_log_format
             # %h gives you the abbreviated commit hash, which is useful for saving screen space, but we will have to expand it later below
@@ -31,7 +31,7 @@ function _fzf_search_git_log --description "Search the output of git log and pre
             end
             commandline --current-token --replace (string join ' ' $commit_hashes)
         end
-    end
 
-    commandline --function repaint
+        commandline --function repaint
+    end
 end
