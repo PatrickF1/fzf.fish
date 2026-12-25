@@ -159,7 +159,7 @@ Omit the target path for both variables as `fzf.fish` will itself [specify the a
 To pass custom options to `fd` when [Search Directory][] executes it to populate the list of files, set them in `fzf_fd_opts`:
 
 ```fish
-set fzf_fd_opts --follow --exclude=node_modules
+set fzf_fd_opts --follow --max-depth 5
 ```
 
 <a id='fd-gi'></a>By default, `fd` hides files listed in `.gitignore`. You can toggle them during a search by hitting <kbd>Alt</kbd>+<kbd>.</kbd>, or always include them by adding the `--no-ignore` flag to `fzf_fd_opts`. Your `fzf_fd_opts` still apply when they are toggled on, so anything you `--exclude` stays hidden.
