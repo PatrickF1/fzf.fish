@@ -20,7 +20,7 @@ function _fzf_search_git_log --description "Search the output of git log and pre
                 --prompt="Git Log> " \
                 --preview=$preview_cmd \
                 --query=(commandline --current-token) \
-                --header="Ctrl+R to toggle raw mode" \
+                --header="Ctrl+R to toggle raw mode (show non-matches)" \
                 --bind=ctrl-r:toggle-raw \
                 $fzf_git_log_opts
         )
