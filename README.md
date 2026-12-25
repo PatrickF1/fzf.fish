@@ -27,7 +27,7 @@ Use `fzf.fish` to interactively find and insert file paths, git commit hashes, a
 - **Remarks**
   - directories are inserted with a trailing `/`, so if you select exactly one directory, you can immediately hit <kbd>ENTER</kbd> to [cd into it][cd docs]
   - if the current token is a directory with a trailing slash (e.g. `.config/<CURSOR>`), then that directory is searched instead
-  - hit <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd> (`A` for all) to toggle hidden files and files ignored by git
+  - hidden files and files ignored by git aren't listed by default; hit <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd> (`A` for all) to toggle them
 
 ### 🪵 Search Git Log
 
