@@ -22,7 +22,7 @@ function _fzf_preview_file --argument-names file_path --description "Print a pre
             # Debian-based distros install bat as batcat, so check for batcat first.
             # Fall back to "bat" for a clear error message.
             set -f bat_cmd (command -v batcat || command -v bat || echo "bat")
-            $bat_cmd --style=numbers --color=always "$file_path"
+            $bat_cmd --style=numbers --color=always --decorations=always "$file_path"
         end
     else if test -d "$file_path" # directory
         if set --query fzf_preview_dir_cmd
