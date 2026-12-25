@@ -23,8 +23,12 @@ function _fzf_search_directory --description "Search the current directory. Repl
         set -f path_prefix ""
     end
 
-    # Bind a key that toggles whether hidden and ignored files are listed. The prompt stores whether they are
-    # because fzf passes it to the commands it executes, as FZF_PROMPT.
+    # Bind a key that toggles whether hidden and ignored files are listed. fzf can't store variables, so an
+    # "[all] " prefix in the prompt records that they are. The key executes two commands in order, both of which
+    # fzf passes the current prompt to as FZF_PROMPT:
+    # 1. toggle_prompt_cmd outputs the new prompt, removing the prefix if it's there and adding it if not
+    # 2. reload_cmd outputs the new list of files, including hidden and ignored files only if the new prompt
+    #    has the prefix
     set -f toggle_prompt_cmd 'string replace --regex --filter "^\[all\] " "" -- $FZF_PROMPT; or echo "[all] $FZF_PROMPT"'
     set -f list_cmd (string escape -- $fd_cmd | string join ' ')
     set -f reload_cmd "if string match --quiet '[all] *' -- \$FZF_PROMPT; $list_cmd --hidden --no-ignore --exclude=.git; else; $list_cmd; end 2>/dev/null"
