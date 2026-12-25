@@ -27,7 +27,7 @@ Use `fzf.fish` to interactively find and insert file paths, git commit hashes, a
 - **Remarks**
   - directories are inserted with a trailing `/`, so if you select exactly one directory, you can immediately hit <kbd>ENTER</kbd> to [cd into it][cd docs]
   - if the current token is a directory with a trailing slash (e.g. `.config/<CURSOR>`), then that directory is searched instead
-  - hit <kbd>Alt</kbd>+<kbd>.</kbd> to toggle hidden files and files ignored by git
+  - hit <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd> (`A` for all) to toggle hidden files and files ignored by git
 
 ### 🪵 Search Git Log
 
@@ -160,7 +160,7 @@ Omit the target path for both variables as `fzf.fish` will itself [specify the a
 
 ```fish
 set fzf_fd_opts --follow --max-depth 5
-# To always exclude node_modules, even after hitting Alt+. to list hidden and ignored files
+# To always exclude node_modules, even after hitting Ctrl+Alt+A to list hidden and ignored files
 set fzf_fd_opts --exclude=node_modules
 ```
 

@@ -30,8 +30,8 @@ function _fzf_search_directory --description "Search the current directory. Repl
     set -f reload_cmd "if string match --quiet '[all] *' -- \$FZF_PROMPT; $list_cmd --hidden --no-ignore --exclude=.git; else; $list_cmd; end 2>/dev/null"
     # reload must be last and use a colon because reload_cmd can contain parentheses
     set --prepend fzf_arguments \
-        --header="Alt+. to toggle hidden and ignored files" \
-        --bind="alt-.:transform-prompt($toggle_prompt_cmd)+reload:$reload_cmd"
+        --header="Ctrl+Alt+A to toggle hidden and ignored files" \
+        --bind="ctrl-alt-a:transform-prompt($toggle_prompt_cmd)+reload:$reload_cmd"
 
     set -f file_paths_selected $path_prefix($fd_cmd 2>/dev/null | _fzf_wrapper $fzf_arguments)
 

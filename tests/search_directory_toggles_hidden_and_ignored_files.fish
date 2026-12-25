@@ -12,7 +12,7 @@ mock commandline \* ""
 
 # hits the toggle key twice the way fzf does, recording the prompt and list of files after each time
 function fzf
-    set bind_regex '^--bind=alt-\.:transform-prompt\(([^)]*)\)\+reload:(.*)'
+    set bind_regex '^--bind=ctrl-alt-a:transform-prompt\(([^)]*)\)\+reload:(.*)'
     set cmds (string match --regex --groups-only -- $bind_regex $argv)
     set --local --export FZF_PROMPT (string match --regex --groups-only -- '^--prompt=(.*)' $argv)
     set --global original_prompt $FZF_PROMPT
