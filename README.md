@@ -27,7 +27,7 @@ Use `fzf.fish` to interactively find and insert file paths, git commit hashes, a
 - **Remarks**
   - directories are inserted with a trailing `/`, so if you select exactly one directory, you can immediately hit <kbd>ENTER</kbd> to [cd into it][cd docs]
   - if the current token is a directory with a trailing slash (e.g. `.config/<CURSOR>`), then that directory is searched instead
-  - [ignores files that are also ignored by git](#fd-gi)
+  - hit <kbd>Alt</kbd>+<kbd>.</kbd> to toggle hidden files and [files ignored by git](#fd-gi), except for `.git`
 
 ### 🪵 Search Git Log
 
@@ -82,7 +82,7 @@ First, install a proper version of these CLI dependencies:
 | CLI      | Minimum version required | Description                             |
 | -------- | ------------------------ | --------------------------------------- |
 | [fish][] | 4.0.0                    | a modern shell                          |
-| [fzf][]  | 0.33.0                   | fuzzy finder that powers this plugin    |
+| [fzf][]  | 0.46.0                   | fuzzy finder that powers this plugin    |
 | [fd][]   | 8.5.0                    | faster, colorized alternative to `find` |
 | [bat][]  | 0.16.0                   | smarter `cat` with syntax highlighting  |
 
@@ -162,7 +162,7 @@ To pass custom options to `fd` when [Search Directory][] executes it to populate
 set fzf_fd_opts --hidden --max-depth 5
 ```
 
-<a id='fd-gi'></a>By default, `fd` hides files listed in `.gitignore`. You can disable this behavior by adding the `--no-ignore` flag to `fzf_fd_opts`.
+<a id='fd-gi'></a>By default, `fd` hides files listed in `.gitignore`. You can always include them by adding the `--no-ignore` flag to `fzf_fd_opts`, or toggle them during a search by hitting <kbd>Alt</kbd>+<kbd>.</kbd>.
 
 ### Change Search Git Log's commit formatting
 
