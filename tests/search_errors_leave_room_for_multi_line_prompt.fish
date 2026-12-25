@@ -8,8 +8,10 @@ function fish_prompt
     printf '%s\n' "line 1" "line 2" "line 3"
 end
 
-# repainting moves the cursor up to the first line of the prompt, so the error
-# must be followed by an empty line for each additional line in the prompt
+# Repainting moves the cursor up to the first line of the prompt, so an error is overwritten unless it is
+# followed by an empty line for each additional line in the prompt. The search functions rely on __fish_echo to
+# print the error, then those empty lines, and then repaint. __fish_echo is private to fish, so if this test
+# fails on a new version of fish, check whether __fish_echo was changed or removed.
 cd (mktemp -d) # not a git repository
 for cmd in _fzf_search_git_log _fzf_search_git_status _fzf_search_variables
     set output ($cmd 2>&1)

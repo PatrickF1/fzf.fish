@@ -3,7 +3,6 @@
 # argument 2 = output of (set --names | psub), i.e. a file with all variable names
 function _fzf_search_variables --argument-names set_show_output set_names_output --description "Search and preview shell variables. Replace the current token with the selected variable."
     if test -z "$set_names_output"
-        # __fish_echo also repaints, leaving room for multi-line prompts so that they don't overwrite the message
         __fish_echo echo '_fzf_search_variables requires 2 arguments.'
         return 22 # 22 means invalid argument in POSIX
     end
