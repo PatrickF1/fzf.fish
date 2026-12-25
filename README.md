@@ -37,6 +37,7 @@ Use `fzf.fish` to interactively find and insert file paths, git commit hashes, a
 - **Output:** hashes of selected commits
 - **Key binding and mnemonic:** <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd> (`L` for log)
 - **Preview window:** commit message and diff
+- **Remarks:** to see the commits just before and after a match, hit <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> (`R` for raw) to toggle showing non-matching commits, dimmed and in their original order
 
 ### 📝 Search Git Status
 
@@ -55,6 +56,7 @@ Use `fzf.fish` to interactively find and insert file paths, git commit hashes, a
 - **Output:** selected commands
 - **Key binding and mnemonic:** <kbd>Ctrl</kbd>+<kbd>R</kbd> (`R` for reverse-i-search)
 - **Preview window:** the entire command with Fish syntax highlighting
+- **Remarks:** to see the commands executed just before and after a match, hit <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> (`R` for raw) to toggle showing non-matching commands, dimmed and in their original order
 
 ### 🖥️ Search Processes
 
@@ -82,7 +84,7 @@ First, install a proper version of these CLI dependencies:
 | CLI      | Minimum version required | Description                             |
 | -------- | ------------------------ | --------------------------------------- |
 | [fish][] | 4.0.0                    | a modern shell                          |
-| [fzf][]  | 0.46.0                   | fuzzy finder that powers this plugin    |
+| [fzf][]  | 0.66.0                   | fuzzy finder that powers this plugin    |
 | [fd][]   | 8.5.0                    | faster, colorized alternative to `find` |
 | [bat][]  | 0.16.0                   | smarter `cat` with syntax highlighting  |
 
