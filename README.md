@@ -37,7 +37,7 @@ Use `fzf.fish` to interactively find and insert file paths, git commit hashes, a
 - **Output:** hashes of selected commits
 - **Key binding and mnemonic:** <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd> (`L` for log)
 - **Preview window:** commit message and diff
-- **Remarks:** to see the commits just before and after a match, hit <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd> (`A` for all) to toggle showing non-matching commits, dimmed and in their original order
+- **Remarks:** to see the commits just before and after a match, hit <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd> (`A` for all) to toggle [raw mode][], which shows non-matching commits dimmed and in their original order
 
 ### 📝 Search Git Status
 
@@ -56,7 +56,7 @@ Use `fzf.fish` to interactively find and insert file paths, git commit hashes, a
 - **Output:** selected commands
 - **Key binding and mnemonic:** <kbd>Ctrl</kbd>+<kbd>R</kbd> (`R` for reverse-i-search)
 - **Preview window:** the entire command with Fish syntax highlighting
-- **Remarks:** to see the commands executed just before and after a match, hit <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd> (`A` for all) to toggle showing non-matching commands, dimmed and in their original order
+- **Remarks:** to see the commands executed just before and after a match, hit <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd> (`A` for all) to toggle [raw mode][], which shows non-matching commands dimmed and in their original order
 
 ### 🖥️ Search Processes
 
@@ -215,6 +215,7 @@ Find answers to these questions and more in the [project Wiki](https://github.co
 [fisher]: https://github.com/jorgebucaran/fisher
 [fzf]: https://github.com/junegunn/fzf
 [latest release badge]: https://img.shields.io/github/v/release/PatrickF1/fzf.fish
+[raw mode]: https://junegunn.github.io/fzf/releases/0.66.0/#1-introducing-raw-mode
 [search directory]: #-search-directory
 [search git log]: #-search-git-log
 [search git status]: #-search-git-status
