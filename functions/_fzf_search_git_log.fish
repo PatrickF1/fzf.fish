@@ -21,7 +21,7 @@ function _fzf_search_git_log --description "Search the output of git log and pre
                 --preview=$preview_cmd \
                 --query=(commandline --current-token) \
                 --header="Ctrl+R to toggle raw mode (show non-matches)" \
-                --bind=ctrl-r:toggle-raw \
+                --bind="ctrl-r:toggle-raw+transform-prompt(_fzf_raw_mode_prompt)" \
                 $fzf_git_log_opts
         )
         if test $status -eq 0
