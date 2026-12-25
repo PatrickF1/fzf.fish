@@ -16,11 +16,28 @@ function _fzf_search_directory --description "Search the current directory. Repl
         set --append fd_cmd --base-directory=$token
         # use the directory name as fzf's prompt to indicate the search is limited to that directory
         set --prepend fzf_arguments --prompt="Directory $token> " --preview="_fzf_preview_file $(string escape -- $token){}"
-        set -f file_paths_selected $token($fd_cmd 2>/dev/null | _fzf_wrapper $fzf_arguments)
+        # fd outputs paths relative to its base directory
+        set -f path_prefix $token
     else
         set --prepend fzf_arguments --prompt="Directory> " --query="$token" --preview='_fzf_preview_file {}'
-        set -f file_paths_selected ($fd_cmd 2>/dev/null | _fzf_wrapper $fzf_arguments)
+        set -f path_prefix ""
     end
+
+    # Bind a key that toggles whether hidden and ignored files are listed. fzf can't store variables, so an
+    # "[all] " prefix in the prompt records that they are. The key executes two commands in order, and fzf passes
+    # each of them the current prompt as FZF_PROMPT:
+    # 1. toggle_prompt_cmd outputs the new prompt, removing the prefix if it's there and adding it if not
+    # 2. reload_cmd outputs the new list of files, including hidden and ignored files only if the new prompt
+    #    has the prefix
+    set -f toggle_prompt_cmd 'string replace --regex --filter "^\[all\] " "" -- $FZF_PROMPT; or echo "[all] $FZF_PROMPT"'
+    set -f list_cmd (string escape -- $fd_cmd | string join ' ')
+    set -f reload_cmd "if string match --quiet '[all] *' -- \$FZF_PROMPT; $list_cmd --hidden --no-ignore --exclude=.git; else; $list_cmd; end 2>/dev/null"
+    # reload must be last and use a colon because reload_cmd can contain parentheses
+    set --prepend fzf_arguments \
+        --header="Ctrl+Alt+A to toggle hidden and ignored files" \
+        --bind="ctrl-alt-a:transform-prompt($toggle_prompt_cmd)+reload:$reload_cmd"
+
+    set -f file_paths_selected $path_prefix($fd_cmd 2>/dev/null | _fzf_wrapper $fzf_arguments)
 
     if test $status -eq 0
         commandline --current-token --replace -- (string escape -- $file_paths_selected | string join ' ')

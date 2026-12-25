@@ -27,7 +27,7 @@ Use `fzf.fish` to interactively find and insert file paths, git commit hashes, a
 - **Remarks**
   - directories are inserted with a trailing `/`, so if you select exactly one directory, you can immediately hit <kbd>ENTER</kbd> to [cd into it][cd docs]
   - if the current token is a directory with a trailing slash (e.g. `.config/<CURSOR>`), then that directory is searched instead
-  - [ignores files that are also ignored by git](#fd-gi)
+  - hidden files and files ignored by git aren't listed by default; hit <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd> (`A` for all) to toggle them
 
 ### 🪵 Search Git Log
 
@@ -82,7 +82,7 @@ First, install a proper version of these CLI dependencies:
 | CLI      | Minimum version required | Description                             |
 | -------- | ------------------------ | --------------------------------------- |
 | [fish][] | 4.0.0                    | a modern shell                          |
-| [fzf][]  | 0.33.0                   | fuzzy finder that powers this plugin    |
+| [fzf][]  | 0.46.0                   | fuzzy finder that powers this plugin    |
 | [fd][]   | 8.5.0                    | faster, colorized alternative to `find` |
 | [bat][]  | 0.16.0                   | smarter `cat` with syntax highlighting  |
 
@@ -156,13 +156,13 @@ Omit the target path for both variables as `fzf.fish` will itself [specify the a
 
 ### Change what files are listed by Search Directory
 
-To pass custom options to `fd` when [Search Directory][] executes it to populate the list of files, set them in `fzf_fd_opts`:
+[Search Directory][] executes `fd` to list files. To pass custom options to `fd`, set them in `fzf_fd_opts`:
 
 ```fish
-set fzf_fd_opts --hidden --max-depth 5
+set fzf_fd_opts --follow --max-depth 5
+# To always exclude node_modules, even after hitting Ctrl+Alt+A to list hidden and ignored files
+set fzf_fd_opts --exclude=node_modules
 ```
-
-<a id='fd-gi'></a>By default, `fd` hides files listed in `.gitignore`. You can disable this behavior by adding the `--no-ignore` flag to `fzf_fd_opts`.
 
 ### Change Search Git Log's commit formatting
 
@@ -176,7 +176,7 @@ The format must be one line per commit and the hash must be the first field, or 
 
 ### Integrate with a diff highlighter
 
-To pipe the git diff previews from [Search Git Log][] and [Search Git Status][] through a highlighter tool (e.g. [delta](https://github.com/dandavison/delta) or [diff-so-fancy](https://github.com/so-fancy/diff-so-fancy)), set a command invoking the highlighter in `fzf_diff_highlighter`. It should not pipe its output to a pager:
+[Search Git Log][] and [Search Git Status][] preview git diffs. To pipe the diffs through a highlighter (e.g. [delta](https://github.com/dandavison/delta) or [diff-so-fancy](https://github.com/so-fancy/diff-so-fancy)), set the highlighter command in `fzf_diff_highlighter`. It should not pipe its output to a pager:
 
 ```fish
 # width=20 so delta decorations don't wrap around small fzf preview pane
@@ -187,7 +187,7 @@ set fzf_diff_highlighter diff-so-fancy
 
 ### Change Search History's date time format
 
-[Search History][] shows the date time each command was executed. To change how its formatted, set your [strftime format string](https://devhints.io/strftime) in `fzf_history_time_format`. For example, this shows the date time as DD-MM-YY:
+[Search History][] shows the date time each command was executed. To change how it's formatted, set your [strftime format string](https://devhints.io/strftime) in `fzf_history_time_format`. For example, this shows the date time as DD-MM-YY:
 
 ```fish
 set fzf_history_time_format %d-%m-%y
