@@ -4,6 +4,7 @@ mock fzf \* "" # do nothing if we reach fzf so we don't get stuck
 mock commandline \* ""
 mock commandline --line "echo 1"
 
+# simulate a multi-line prompt, which __fish_echo measures by calling fish_prompt
 function fish_prompt
     printf '%s\n' "line 1" "line 2" "line 3"
 end
