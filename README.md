@@ -37,7 +37,7 @@ Use `fzf.fish` to interactively find and insert file paths, git commit hashes, a
 - **Output:** hashes of selected commits
 - **Key binding and mnemonic:** <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd> (`L` for log)
 - **Preview window:** commit message and diff
-- **Remarks:** hit <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd> (`A` for all) to toggle [raw mode][], which shows non-matching commits dimmed in their original order
+- **Remarks:** to show non-matching commits dimmed and in their original order, toggle [raw mode][] with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd> (`A` for all)
 
 ### 📝 Search Git Status
 
@@ -56,7 +56,7 @@ Use `fzf.fish` to interactively find and insert file paths, git commit hashes, a
 - **Output:** selected commands
 - **Key binding and mnemonic:** <kbd>Ctrl</kbd>+<kbd>R</kbd> (`R` for reverse-i-search)
 - **Preview window:** the entire command with Fish syntax highlighting
-- **Remarks:** hit <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd> (`A` for all) to toggle [raw mode][], which shows non-matching commands dimmed in their original order
+- **Remarks:** to show non-matching commands dimmed and in their original order, toggle [raw mode][] with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd> (`A` for all)
 
 ### 🖥️ Search Processes
 
