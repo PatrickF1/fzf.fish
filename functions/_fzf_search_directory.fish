@@ -25,7 +25,7 @@ function _fzf_search_directory --description "Search the current directory. Repl
 
     # Bind a key that toggles whether hidden and ignored files are listed. fzf can't store variables, so an
     # "[all] " prefix in the prompt records that they are. _fzf_toggle_all_prompt adds or removes the prefix,
-    # and _fzf_list_files checks for it.
+    # and _fzf_list_files checks for it to decide whether to show or hide hidden and ignored files.
     set -f reload_cmd _fzf_list_files (string escape -- $fd_cmd)
     # reload must be last and use a colon because reload_cmd can contain parentheses
     set --prepend fzf_arguments \
