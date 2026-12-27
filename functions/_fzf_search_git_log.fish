@@ -26,11 +26,7 @@ function _fzf_search_git_log --description "Search the output of git log and pre
                 $fzf_git_log_opts
         )
         if test $status -eq 0
-            set -f commit_hashes
-            for abbreviated_commit_hash in $selected_commits
-                set -f full_commit_hash (git rev-parse $abbreviated_commit_hash)
-                set --append commit_hashes $full_commit_hash
-            end
+            set -f commit_hashes (git rev-parse $selected_commits)
             commandline --current-token --replace (string join ' ' $commit_hashes)
         end
 
