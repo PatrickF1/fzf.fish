@@ -23,6 +23,7 @@ jobs:
         with:
           plugins: jorgebucaran/fishtape
 
+      # The fd-find and bat packages install binaries named fdfind and batcat
       - name: Install fzf, fdfind, and batcat (Linux)
         if: runner.os == 'Linux'
         run: |
