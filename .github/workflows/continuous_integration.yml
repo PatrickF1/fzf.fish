@@ -23,13 +23,13 @@ jobs:
         with:
           plugins: jorgebucaran/fishtape
 
-      - name: Install fzf, fd, and bat
+      - name: Install fzf, fdfind, and batcat (Linux)
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install fzf fd-find bat
 
-      - name: Install fzf, fd, and bat
+      - name: Install fzf, fd, and bat (macOS)
         if: runner.os == 'macOS'
         run: brew install fzf fd bat
 
