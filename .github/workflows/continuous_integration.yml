@@ -23,12 +23,14 @@ jobs:
         with:
           plugins: jorgebucaran/fishtape
 
-      - name: Set up Homebrew
-        uses: Homebrew/actions/setup-homebrew@main
-        # Homebrew is only missing from ubuntu images per https://github.com/actions/runner-images/issues/6283
-        if: matrix.os == 'ubuntu-latest'
+      - name: Install fzf, fd, and bat
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install fzf fd-find bat
 
       - name: Install fzf, fd, and bat
+        if: runner.os == 'macOS'
         run: brew install fzf fd bat
 
       - name: Run full test suite
