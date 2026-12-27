@@ -12,7 +12,7 @@ function _fzf_search_git_log --description "Search the output of git log and pre
             set preview_cmd "$preview_cmd | $fzf_diff_highlighter"
         end
 
-        set -f selected_log_lines (
+        set -f selected_commits (
             git log --no-show-signature --color=always --format=format:$fzf_git_log_format --date=short |
             _fzf_wrapper --ansi \
                 --multi \
@@ -22,15 +22,11 @@ function _fzf_search_git_log --description "Search the output of git log and pre
                 --query=(commandline --current-token) \
                 --header="Ctrl+Alt+A to toggle raw mode (dim non-matches)" \
                 --bind="ctrl-alt-a:toggle-raw+transform-prompt(_fzf_raw_mode_prompt)" \
+                --accept-nth=1 \
                 $fzf_git_log_opts
         )
         if test $status -eq 0
-            set -f commit_hashes
-            for line in $selected_log_lines
-                set -f abbreviated_commit_hash (string split --fields 1 " " $line)
-                set -f full_commit_hash (git rev-parse $abbreviated_commit_hash)
-                set --append commit_hashes $full_commit_hash
-            end
+            set -f commit_hashes (git rev-parse $selected_commits)
             commandline --current-token --replace (string join ' ' $commit_hashes)
         end
 
