@@ -1,3 +1,5 @@
-This is a separate branch dedicated to housing assets for use in the main branch's readme.
-https://gist.github.com/joncardasis/e6494afd538a400722545163eb2e1fa5
+# Obsolete, but don't delete this branch
 
+The READMEs of v9.5 through v12.0 load their screenshots from this branch. Deleting it would break those images for anyone viewing these versions on GitHub.
+
+Nothing else uses this branch. Don't add or update screenshots here. The current ones are in [`docs/images`](https://github.com/PatrickF1/fzf.fish/tree/main/docs/images) on `main`.
