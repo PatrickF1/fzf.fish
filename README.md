@@ -10,7 +10,7 @@
 
 Augment your [Fish][] command line with mnemonic key bindings to efficiently find what you need using [fzf][].
 
-https://github.com/user-attachments/assets/5dc09624-6a1b-44a7-8e88-892a68a9483c
+https://github.com/user-attachments/assets/5d8f0bba-1d9b-41c0-aac3-d45ccdcebbac
 
 ## Search commands
 
