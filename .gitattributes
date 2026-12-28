@@ -1,0 +1,2 @@
+# Fisher downloads the archive GitHub generates for this repo, so leaving images out keeps installs fast
+/docs/images export-ignore
